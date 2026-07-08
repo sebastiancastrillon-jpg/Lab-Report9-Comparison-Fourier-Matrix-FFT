@@ -2,15 +2,14 @@ import numpy as np
 import matplotlib.pyplot as plt
 import time
 
-# ==========================================================
+
 # 1. Definimos el número de puntos
-# ==========================================================
+
 
 N = 1024
 
-# ==========================================================
 # 2. Definimos el intervalo
-# ==========================================================
+
 
 # Usamos [0,2π) porque sin(x) completa un ciclo en este intervalo
 
@@ -23,10 +22,8 @@ frecuencias = np.fft.fftfreq(N, d=dx)
 mitad = N // 2
 frecuencias_positivas = frecuencias[:mitad]
 
-# ==========================================================
 # PARTE 1
 # FFT de una función seno
-# ==========================================================
 
 y = np.sin(x)
 
@@ -50,9 +47,8 @@ indice_max = np.argmax(magnitud_positiva)
 print("Frecuencia dominante:", frecuencias_positivas[indice_max])
 print("Magnitud dominante:", magnitud_positiva[indice_max])
 
-# ----------------------------------------------------------
+
 # Figura 1
-# ----------------------------------------------------------
 
 plt.figure(figsize=(8,4))
 plt.plot(x, y)
@@ -62,9 +58,8 @@ plt.title("Función original: sin(x)")
 plt.grid()
 plt.show()
 
-# ----------------------------------------------------------
+
 # Figura 2
-# ----------------------------------------------------------
 
 plt.figure(figsize=(8,4))
 plt.stem(frecuencias_positivas, magnitud_positiva)
@@ -74,10 +69,8 @@ plt.title("Espectro de frecuencias de sin(x)")
 plt.grid()
 plt.show()
 
-# ==========================================================
 # PARTE 2
 # FFT de una combinación de dos senos
-# ==========================================================
 
 y2 = np.sin(x) + 0.5*np.sin(5*x)
 
@@ -105,9 +98,8 @@ for i in indices[::-1]:
     print("Frecuencia:", frecuencias_positivas[i],
           " Magnitud:", magnitud2_positiva[i])
 
-# ----------------------------------------------------------
+
 # Figura 3
-# ----------------------------------------------------------
 
 plt.figure(figsize=(8,4))
 plt.plot(x, y2)
@@ -117,9 +109,7 @@ plt.title("Función: sin(x) + 0.5 sin(5x)")
 plt.grid()
 plt.show()
 
-# ----------------------------------------------------------
 # Figura 4
-# ----------------------------------------------------------
 
 plt.figure(figsize=(8,4))
 plt.stem(frecuencias_positivas, magnitud2_positiva)
